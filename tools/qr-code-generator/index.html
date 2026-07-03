@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator — Aggasys Internal Tools</title>
+<link rel="icon" href="assets/aggasys-logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner glass">
+    <img class="brand-logo" src="assets/aggasys-logo.webp" alt="Aggasys">
+    <span class="brand-divider"></span>
+    <span class="brand-label">Internal Tools</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-inner">
+    <div class="eyebrow">Internal Tools · QR Codes</div>
+    <h1>QR Code Generator</h1>
+    <p class="subtitle">Create QR codes for links, WiFi, contact cards, email and phone — no third-party site, no watermark.</p>
+
+    <div class="app-grid">
+      <section class="card form-card">
+        <div class="tabs" role="tablist" aria-label="QR content type">
+          <button class="tab active" data-type="text" role="tab" aria-selected="true">Text / URL</button>
+          <button class="tab" data-type="wifi" role="tab" aria-selected="false">WiFi</button>
+          <button class="tab" data-type="contact" role="tab" aria-selected="false">Contact</button>
+          <button class="tab" data-type="email" role="tab" aria-selected="false">Email</button>
+          <button class="tab" data-type="phone" role="tab" aria-selected="false">Phone</button>
+        </div>
+
+        <form id="qr-form" novalidate>
+          <!-- Text / URL -->
+          <div class="fields" data-fields="text">
+            <label class="field">
+              <span>Text or URL</span>
+              <input type="text" name="text-value" placeholder="https://aggasys.com" autocomplete="off">
+            </label>
+          </div>
+
+          <!-- WiFi -->
+          <div class="fields" data-fields="wifi" hidden>
+            <label class="field">
+              <span>Network name (SSID)</span>
+              <input type="text" name="wifi-ssid" placeholder="Aggasys-Guest" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input type="text" name="wifi-password" placeholder="••••••••" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Security</span>
+              <select name="wifi-security">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (open network)</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Contact -->
+          <div class="fields" data-fields="contact" hidden>
+            <label class="field">
+              <span>Full name</span>
+              <input type="text" name="contact-name" placeholder="Sean Lee" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Organization</span>
+              <input type="text" name="contact-org" placeholder="Aggasys Solutions" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input type="tel" name="contact-phone" placeholder="+65 6250 0045" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="contact-email" placeholder="name@aggasys.com" autocomplete="off">
+            </label>
+          </div>
+
+          <!-- Email -->
+          <div class="fields" data-fields="email" hidden>
+            <label class="field">
+              <span>Email address</span>
+              <input type="email" name="email-address" placeholder="prosales@aggasys.com" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Subject</span>
+              <input type="text" name="email-subject" placeholder="Enquiry" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Body</span>
+              <textarea name="email-body" rows="3" placeholder="Message..."></textarea>
+            </label>
+          </div>
+
+          <!-- Phone -->
+          <div class="fields" data-fields="phone" hidden>
+            <label class="field">
+              <span>Phone number</span>
+              <input type="tel" name="phone-number" placeholder="+65 6250 0045" autocomplete="off">
+            </label>
+          </div>
+        </form>
+
+        <p class="hint" id="form-hint"></p>
+      </section>
+
+      <section class="card preview-card">
+        <div class="qr-frame">
+          <div id="qr-canvas-holder"></div>
+          <div class="qr-empty" id="qr-empty">Fill in the form to generate a QR code</div>
+        </div>
+        <button type="button" id="download-btn" class="btn-primary" disabled>Download PNG</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span>Aggasys Internal Tools</span>
+</footer>
+
+<script src="vendor/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
